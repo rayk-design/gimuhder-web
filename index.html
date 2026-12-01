@@ -94,6 +94,9 @@ header.solid{border-color:var(--line);box-shadow:0 4px 20px #17304f0d}
 .mq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--yel)}
 .mq span:nth-child(even){color:var(--mute)}
 @keyframes mq{to{transform:translateX(-50%)}}
+/* swipe dots */
+document.querySelectorAll('.swipe').forEach(w=>{const box=document.querySelector('.'+w.dataset.for);const n=box.children.length;const dots=w.querySelector('i');dots.innerHTML='<b></b>'.repeat(n);
+ const upd=()=>{const k=Math.round(box.scrollLeft/Math.max(1,(box.scrollWidth-box.clientWidth))*(n-1));dots.querySelectorAll('b').forEach((b,j)=>b.classList.toggle('on',j===k))};box.addEventListener('scroll',upd,{passive:true});upd()});
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -133,7 +136,10 @@ header.solid{border-color:var(--line);box-shadow:0 4px 20px #17304f0d}
 .tc{position:relative;padding:26px 22px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);transition:transform .25s,border-color .25s}
 .tc::after{display:none}
 .tc:hover{transform:translateY(-4px);border-color:#fbb81399}
-.tc .em{font:800 15px Montserrat,sans-serif;color:var(--ora)}
+.tc .em{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--yel);font:800 15px Montserrat,sans-serif}
+.tc{border-top:3px solid var(--yel)}
+.tabs-m{display:none}
+.swipe{display:none}
 .tc h3{margin:12px 0 8px}
 .tc p{color:var(--mute)}
 /* route */
@@ -191,7 +197,30 @@ footer img{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin
 @media(max-width:1000px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 18px 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px #17304f14}.links.open{display:flex}.menu{display:grid;place-items:center}.nav>.btn{display:none}
 .hero .wrap,.about,.act,.join{grid-template-columns:minmax(0,1fr)}.orbit{width:min(76vw,380px);order:-1}.hero{padding-top:96px;min-height:auto}}
-@media(max-width:640px){.row,.contact,.who{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.row,.contact{grid-template-columns:minmax(0,1fr)}
+.band{padding:56px 0}
+.orbit{width:min(64vw,270px)}
+.hero{padding-bottom:40px}
+.hero .lead{font-size:17px;margin:18px 0 24px}
+.cta .btn{flex:1 1 0}
+.mq div{animation-duration:30s}
+.sys{display:none}
+.act{margin-top:24px;gap:16px}
+.tabs-m{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,18px));padding:4px max(5vw,18px) 6px;scrollbar-width:none}
+.tabs-m::-webkit-scrollbar{display:none}
+.tabs-m button{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font:700 14px Montserrat,sans-serif;box-shadow:var(--sh);cursor:pointer}
+.tabs-m button svg{width:20px;height:20px}.tabs-m button svg *{stroke:var(--navy)}
+.tabs-m button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs-m button[aria-selected=true] svg *{stroke:var(--yel)}
+.panel{min-height:0}
+.who,.mv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:calc(-1*max(5vw,18px));margin-right:calc(-1*max(5vw,18px));padding:6px max(5vw,18px) 18px;scrollbar-width:none}
+.who::-webkit-scrollbar,.mv::-webkit-scrollbar{display:none}
+.who>.tc{flex:0 0 78%;scroll-snap-align:center}
+.mv>article{flex:0 0 82%;scroll-snap-align:center;grid-template-columns:minmax(0,1fr);gap:12px}
+.mv article:hover,.tc:hover{transform:none}
+.swipe{display:flex;align-items:center;gap:8px;margin-top:2px;color:var(--mute);font-size:13px;font-weight:700}
+.swipe i{display:flex;gap:5px}.swipe b{width:7px;height:7px;border-radius:50%;background:#c9d3e0;transition:all .3s}.swipe b.on{width:20px;border-radius:4px;background:var(--navy)}
+.who{margin-top:28px}
 .step{grid-template-columns:60px minmax(0,1fr)}.step .node{grid-column:1;width:52px;height:52px;font-size:19px}.step:nth-child(n) .txt{grid-column:2;text-align:left}.route svg.path{display:none}.steps::before{content:"";position:absolute;left:29px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--navy),#d3dbe6)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -250,6 +279,7 @@ footer img{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin
       <article class="rv d1"><div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="#fbb813" stroke-width="2.2"><circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="5"/><circle cx="14" cy="14" r="1.5" fill="#dc5a0a" stroke="#dc5a0a"/></svg></div><div><h3>Vizyonumuz</h3><p>Fikrini ürüne, ürününü topluma fayda sağlayan bir işe dönüştüren insan sayısını artırmak.</p></div></article>
       <article class="rv d2"><div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="#fbb813" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="10" r="3.5"/><circle cx="19" cy="10" r="3.5"/><path d="M3 23c1-5 11-5 12 0M13 23c1-5 11-5 12 0" stroke="#dc5a0a"/></svg></div><div><h3>Değerlerimiz</h3><p>Merak, üretkenlik, dayanışma ve bilgiyi paylaşarak çoğaltmak.</p></div></article>
     </div>
+    <div class="swipe" data-for="mv" aria-hidden="true"><i></i>Kaydır →</div>
   </div>
 </section>
 
@@ -263,7 +293,7 @@ footer img{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin
         <div class="o" style="inset:6%"></div><div class="o" style="inset:22%"></div>
         <div class="sun">GİMÜHDER</div>
       </div>
-      <div class="panel rv d1" id="panel" role="tabpanel" aria-live="polite"></div>
+      <div><div class="tabs-m" id="tabsm" aria-label="Faaliyet alanları"></div><div class="panel rv d1" style="margin-top:12px" id="panel" role="tabpanel" aria-live="polite"></div></div>
     </div>
   </div>
 </section>
@@ -273,6 +303,7 @@ footer img{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin
     <div class="kick rv">Kimler katılabilir</div>
     <h2 class="rv d1">Üretmek, öğrenmek ve paylaşmak isteyen herkes.</h2>
     <div class="who" id="who"></div>
+    <div class="swipe" data-for="who" aria-hidden="true"><i></i>Kaydır →</div>
   </div>
 </section>
 
@@ -405,7 +436,9 @@ const acts=[
 const sys=$('sys'),panel=$('panel');
 const pos=[[50,6],[94,50],[50,94],[6,50]];
 sys.insertAdjacentHTML('beforeend',acts.map((a,i)=>`<button class="planet" role="tab" id="t${i}" aria-controls="panel" aria-selected="${i===0}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><svg viewBox="0 0 28 28">${IC[a.k]}</svg><span class="lb">${a.t}</span></button>`).join(''));
-const show=i=>{const a=acts[i];sys.querySelectorAll('.planet').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+$('tabsm').innerHTML=acts.map((a,i)=>`<button type="button" data-i="${i}" aria-selected="${i===0}"><svg viewBox="0 0 28 28">${IC[a.k]}</svg>${a.t}</button>`).join('');
+$('tabsm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearInterval(auto);ai=+b.dataset.i;show(ai);b.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'})});
+const show=i=>{const a=acts[i];sys.querySelectorAll('.planet').forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.querySelectorAll('#tabsm button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
  panel.innerHTML=`<div class="swap"><div class="n">0${i+1} / 04</div><h3>${a.t}</h3><p>${a.p}</p><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;panel.setAttribute('aria-labelledby','t'+i)};
 show(0);let ai=0,auto=RM?null:setInterval(()=>{ai=(ai+1)%4;show(ai)},5000);
 sys.addEventListener('click',e=>{const b=e.target.closest('.planet');if(!b)return;clearInterval(auto);ai=+b.id.slice(1);show(ai)});
@@ -433,6 +466,9 @@ if(innerWidth<=640){const io2=new IntersectionObserver(es=>es.forEach(e=>e.targe
 const perks=['Uygulamalı eğitim ve atölyelere öncelikli katılım','Gerçek projelerde ekip deneyimi','Mentor ve sektör bağlantıları','Etkinlik ve organizasyon ekiplerinde görev'];
 $('perks').innerHTML=perks.map((p,i)=>`<li class="rv d${i%4}"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#17304f" stroke="#17304f" stroke-width="1.6"/><path d="M8.5 14.5l3.6 3.6 7.4-7.6" fill="none" stroke="#fbb813" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${p}</li>`).join('');
 
+/* swipe dots */
+document.querySelectorAll('.swipe').forEach(w=>{const box=document.querySelector('.'+w.dataset.for);const n=box.children.length;const dots=w.querySelector('i');dots.innerHTML='<b></b>'.repeat(n);
+ const upd=()=>{const k=Math.round(box.scrollLeft/Math.max(1,(box.scrollWidth-box.clientWidth))*(n-1));dots.querySelectorAll('b').forEach((b,j)=>b.classList.toggle('on',j===k))};box.addEventListener('scroll',upd,{passive:true});upd()});
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
