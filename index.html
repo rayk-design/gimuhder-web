@@ -450,7 +450,7 @@ $('who').innerHTML=who.map((w,i)=>`<article class="tc rv d${i%4}"><div class="em
 document.querySelectorAll('.tc').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');if(!RM)c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateZ(10px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
 
 /* route */
-const steps=[['Ön başvuru yap','Aşağıdaki formla kendini tanıt; ekibimiz seninle iletişime geçsin.'],['Resmi formu imzala','Üyelik başvuru formunu indir, doldur, imzala ve derneğe teslim et.'],['Yörüngeye gir','Yönetim kurulu başvurunu en geç 30 gün içinde karara bağlar; sonucu sana yazılı bildiririz.']];
+const steps=[['Ön başvuru yap','Aşağıdaki formla kendini tanıt; ekibimiz seninle iletişime geçsin.'],['Resmi formu imzala','Üyelik başvuru formunu indir, doldur, imzala ve derneğe teslim et.'],['Yörüngeye gir','Yönetim kurulu başvurunu en geç 30 gün içinde değerlendirir; onaylanınca aramıza katılırsın.']];
 $('steps').innerHTML=steps.map((s,i)=>`<div class="step rv"><div class="node">${i+1}</div><div class="txt"><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('');
 const rp=$('rpath'),route=$('route');
 function drawRoute(){const w=route.clientWidth,h=route.clientHeight;if(!w||innerWidth<=640)return;const c=w/2,nodes=[...route.querySelectorAll('.node')].map(n=>{const r=n.getBoundingClientRect(),R=route.getBoundingClientRect();return r.top-R.top+r.height/2});
