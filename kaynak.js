@@ -3,8 +3,8 @@
    Yeni bir kaynak için linkin sonuna istenen ad yazılır, kodda değişiklik gerekmez.
    Değer yalnızca açık sekmede tutulur, çerez kullanılmaz. */
 window.GM = (() => {
-  const FORM = ''; // Google formunun yanıtlama adresi (https://docs.google.com/forms/d/e/.../viewform)
-  const KAYNAK_ALANI = ''; // Formdaki "Kayıt kaynağı" sorusunun alan adı (entry.123456)
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScGhQCfUc1WAbIIB6OcTX1rlbbUSsY0duwEPa8nWsifywmp-Q/viewform'; // Google formunun yanıtlama adresi (https://docs.google.com/forms/d/e/.../viewform)
+  const KAYNAK_ALANI = 'entry.2056051273'; // Formdaki "Kayıt kaynağı" sorusunun alan adı (entry.123456)
   const KEY = 'gm-kaynak';
   const oku = k => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } };
   const yaz = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
