@@ -101,6 +101,26 @@ document.querySelectorAll('.swipe').forEach(w=>{const box=document.querySelector
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+/* events */
+.etk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:40px}
+.ek{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;text-decoration:none;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);transition:box-shadow .3s}
+.ek:hover{box-shadow:0 18px 44px #17304f29}
+.ek h3{font-size:22px;line-height:1.25}
+.ek .tr{font:700 15px Montserrat,sans-serif;color:var(--mute);margin-bottom:10px}
+.ek .ac{margin-top:auto;padding-top:20px;font:700 15px Montserrat,sans-serif;color:var(--navy);text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:2px;text-underline-offset:6px}
+.ek.son img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
+.ek.son .y{padding:24px;display:flex;flex-direction:column;flex:1}
+.ek.son p{margin-top:10px;color:var(--mute)}
+.ek.gel{position:relative;isolation:isolate;min-height:540px;padding:clamp(24px,3vw,40px);background:#1b3154;border:0;color:#fff}
+.ek.gel img{position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -42%;width:max(100%,620px);height:auto;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+.ek.gel::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:52%;background:linear-gradient(transparent,#0f2238 62%)}
+.ek.gel .tr{color:#dbe5f2}
+.ek.gel h3{color:#fff;font-size:clamp(26px,3vw,40px);line-height:1.1;font-weight:800;max-width:15ch}
+.ek.gel .alt{margin-top:auto;padding-top:210px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:end;justify-content:space-between}
+.ek.gel .alt b{display:block;font:700 clamp(21px,2.2vw,28px)/1.25 Montserrat,sans-serif;color:var(--yel)}
+.ek.gel .alt small{font-size:16px;color:#e6edf6}
+.ek.gel .btn{background:var(--yel);color:var(--navy2)}
+.ek.gel:hover .btn{background:#ffc93f}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:center}
 .about p.body{margin-top:16px;color:#3d4e66;font-size:17px}
@@ -195,9 +215,9 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:var(--yel)}
 footer img{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin-right:10px;background:#fff}
 .big{display:none}
 @media(max-width:1000px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 18px 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px #17304f14}.links.open{display:flex}.menu{display:grid;place-items:center}.nav>.btn{display:none}
+@media(max-width:900px){.etk{grid-template-columns:minmax(0,1fr)}.links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 18px 18px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px #17304f14}.links.open{display:flex}.menu{display:grid;place-items:center}.nav>.btn{display:none}
 .hero .wrap,.about,.act,.join{grid-template-columns:minmax(0,1fr)}.orbit{width:min(76vw,380px);order:-1}.hero{padding-top:96px;min-height:auto}}
-@media(max-width:640px){.row,.contact{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.ek.gel{min-height:520px}.ek.gel img{width:120%;translate:-50% -40%}.ek.gel .btn{width:100%}.row,.contact{grid-template-columns:minmax(0,1fr)}
 .band{padding:56px 0}
 .orbit{width:min(64vw,270px)}
 .hero{padding-bottom:40px}
@@ -232,6 +252,7 @@ footer img{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin
     <a class="brand" href="#top"><img src="logo.png" alt="GİMÜHDER logosu"><span>GİMÜHDER</span></a>
     <button class="menu" id="menu" aria-label="Menüyü aç" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="links" id="links">
+      <a href="#etkinlikler">Etkinlikler</a>
       <a href="#hakkimizda">Hakkımızda</a>
       <a href="#faaliyetler">Faaliyetler</a>
       <a href="#kimler">Kimler katılabilir</a>
@@ -265,6 +286,24 @@ footer img{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin
 </section>
 
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band tint" id="etkinlikler">
+  <div class="wrap">
+    <h2 class="rv">Etkinlikler ve haberler</h2>
+    <div class="etk">
+      <a class="ek gel rv" href="deprem/index.html">
+        <img src="gorsel/sismik.jpg" alt="" width="1800" height="1417" loading="lazy">
+        <span class="tr" id="gel-etiket">Yaklaşan etkinlik</span>
+        <h3>Deprem, Anma ve Farkındalık Programı</h3>
+        <span class="alt"><span><b>5 Şubat 2027 Cuma</b><small>14.00 – 17.00, Ankara Ticaret Odası</small></span><span class="btn" id="gel-dugme">Kayıt ol</span></span>
+      </a>
+      <a class="ek son rv d1" href="kreatif-girisim/index.html">
+        <img src="gorsel/kreatif-salon.jpg" alt="Eğitim salonunda katılımcılar ve perdede programın açılış sunumu" width="1400" height="881" loading="lazy">
+        <span class="y"><span class="tr">2–6 Kasım 2026</span><h3>Kreatif Girişimcilik Eğitimi</h3><p>Marka, fikri mülkiyet ve küresel pazara erişim üzerine beş günlük programımızı tamamladık.</p><span class="ac">Programın ayrıntıları</span></span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="hakkimizda">
   <div class="wrap about">
@@ -376,8 +415,11 @@ footer img{width:34px;height:34px;border-radius:50%;vertical-align:middle;margin
 
 <footer><div class="wrap"><span><img src="logo.png" alt="">© 2026 GİMÜHDER — Girişimci Mühendisler Derneği</span><span style="display:flex;gap:20px;flex-wrap:wrap"><a href="kvkk.html">KVKK Aydınlatma Metni</a><a href="uyelik-formu.pdf" target="_blank" rel="noopener">Üyelik formu</a><a href="#top">Yukarı dön ↑</a></span></div></footer>
 
+<script src="kaynak.js"></script>
 <script>
 {
+/* program bitince kart kendiliğinden geçmiş etkinliğe döner */
+if(Date.now()>Date.parse('2027-02-05T17:00:00+03:00')){document.getElementById('gel-etiket').textContent='Geçmiş etkinlik';document.getElementById('gel-dugme').remove()}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 
@@ -398,7 +440,7 @@ const sky=t=>{mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;const sy=scrollY;
 /* starfield off in light theme */
 
 /* header + active link */
-const hd=$('hd'),secs=['hakkimizda','faaliyetler','kimler','rota','iletisim'].map($);
+const hd=$('hd'),secs=['etkinlikler','hakkimizda','faaliyetler','kimler','rota','iletisim'].map($);
 addEventListener('scroll',()=>{hd.classList.toggle('solid',scrollY>30);let cur='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));drawRoute()},{passive:true});
 const menu=$('menu'),links=$('links');

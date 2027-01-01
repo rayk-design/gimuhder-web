@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deprem, Anma ve Farkındalık Programı · GİMÜHDER</title>
+<meta name="description" content="5 Şubat 2027 Cuma, 14.00 – 17.00, Ankara Ticaret Odası. Katılım için kayıt formunun doldurulması gerekmektedir.">
+<link rel="icon" href="../logo.png">
+<link rel="canonical" href="https://girisimcimuhendislerdernegi.org/deprem/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Deprem, Anma ve Farkındalık Programı">
+<meta property="og:description" content="5 Şubat 2027 Cuma, 14.00 – 17.00, Ankara Ticaret Odası. Katılım için kayıt formunun doldurulması gerekmektedir.">
+<meta property="og:image" content="https://girisimcimuhendislerdernegi.org/gorsel/deprem-onizleme.jpg">
+<meta property="og:url" content="https://girisimcimuhendislerdernegi.org/deprem/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17304f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../etkinlik.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../logo.png" alt="GİMÜHDER logosu"><span>GİMÜHDER</span></a><a class="back" href="../index.html#etkinlikler">Tüm etkinlikler</a></div></header>
+<main>
+<section class="dh">
+  <img class="dalga" src="../gorsel/sismik.jpg" alt="" width="1800" height="1417">
+  <div class="wrap">
+    <h1>Deprem, Anma ve Farkındalık Programı</h1>
+    <p>6 Şubat depremlerini anmak, toplumsal hafızayı canlı tutmak ve deprem bilincini güçlendirmek için bir araya geliyoruz.</p>
+    <a class="btn gold" href="#kayit" id="git">Kayıt ol</a>
+  </div>
+</section>
+<section class="bilgi" aria-label="Program bilgileri"><div class="wrap">
+  <div><b>5 Şubat 2027 Cuma</b><span>14.00 – 17.00</span></div>
+  <div><b>Ankara Ticaret Odası</b><span>Katılım için kayıt gereklidir.</span></div>
+  <div><b>Panel</b><span>Panel programı yakında duyurulacaktır.</span></div>
+</div></section>
+<section class="kayit" id="kayit"><div class="wrap">
+  <div class="yan">
+    <h2>Kayıt formu</h2>
+    <p class="sart">Programa katılım için kayıt formunun doldurulması gerekmektedir.</p>
+    <p>Her katılımcının kendi adına ayrı bir form doldurmasını rica ederiz.</p>
+    <p>Bilgileriniz <a href="../kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında işlenir.</p>
+    <p>Sorularınız için: <a href="tel:+905054831559" style="white-space:nowrap">0 (505) 483 15 59</a></p>
+  </div>
+  <div>
+  <div class="sonuc" id="bekle"><h3>Kayıt formu çok yakında açılacaktır.</h3><p>Form açıldığında bu sayfadan kaydolabilirsiniz.</p></div>
+  <div id="form" hidden><iframe id="cerceve" title="Program kayıt formu"></iframe><p class="kisa">Form görünmüyorsa <a id="ayri" target="_blank" rel="noopener">formu yeni sekmede açın</a>.</p></div>
+  <div class="sonuc" id="kapali" hidden><h3>Kayıtlar sona erdi.</h3><p>Program 5 Şubat 2027'de gerçekleştirildi. İlginiz için teşekkür ederiz.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2027 GİMÜHDER, Girişimci Mühendisler Derneği</span><span style="display:flex;gap:20px;flex-wrap:wrap"><a href="../kvkk.html">KVKK Aydınlatma Metni</a><a href="https://www.instagram.com/girisimcimuhendislerdernegi/" target="_blank" rel="noopener">Instagram</a></span></div></footer>
+<script src="../kaynak.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const {FORM,KAYNAK_ALANI}=GM;
+if(Date.now()>Date.parse('2027-02-05T17:00:00+03:00')){$('bekle').hidden=true;$('kapali').hidden=false;$('git').hidden=true}
+else if(FORM){
+  const u=new URL(FORM);u.search='';
+  if(KAYNAK_ALANI)u.searchParams.set(KAYNAK_ALANI,GM.kaynak());
+  $('ayri').href=u.href;
+  u.searchParams.set('embedded','true');
+  const c=$('cerceve');let ilk=true;
+  // Form gönderilince teşekkür yazısı üstte kalır, sayfa oraya döner
+  c.addEventListener('load',()=>{if(!ilk)$('kayit').scrollIntoView();ilk=false});
+  c.src=u.href;$('bekle').hidden=true;$('form').hidden=false;
+}
+}
+</script>
+</body>
+</html>
